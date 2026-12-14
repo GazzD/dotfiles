@@ -44,6 +44,7 @@
 - `yasb` — status bar
 - `wezterm` — terminal
 - `powershell` — profile
+- `mise` — runtime/package manager (java, node)
 
 ## Structure
 
