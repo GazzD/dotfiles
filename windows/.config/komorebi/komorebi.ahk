@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 terminal := "wezterm-gui.exe"
-winTerminal := "powershell"
+winTerminal := "pwsh"
 browser := "zen"
 editor := "zed"
 fileManager := "explorer.exe"
