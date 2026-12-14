@@ -9,6 +9,7 @@ windows/
 └── .config/
     ├── fastfetch/    # Fastfetch
     ├── komorebi/     # Komorebi + AutoHotkey hotkeys + app rules
+    ├── mise/         # mise global tools (java, node)
     ├── powershell/   # PowerShell profile
     ├── wezterm/      # WezTerm terminal
     └── yasb/         # YASB bar + styles
@@ -30,7 +31,7 @@ Either stow the whole package (`stow windows -t ~`) or link each app folder indi
 
 ```powershell
 $repo = "D:\development\dotfiles\windows\.config"
-foreach ($app in "fastfetch","komorebi","powershell","wezterm","yasb") {
+foreach ($app in "fastfetch","komorebi","mise","powershell","wezterm","yasb") {
     New-Item -ItemType SymbolicLink -Path "$HOME\.config\$app" -Target "$repo\$app" -Force
 }
 ```

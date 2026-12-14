@@ -24,7 +24,7 @@ function edit-profile {
 
 # Create a symbolic link from $target to $link
 function make-link ($target, $link) {
-    sudo powershell -c "New-Item -Path '$link' -ItemType SymbolicLink -Value '$target'"
+    sudo pwsh -c "New-Item -Path '$link' -ItemType SymbolicLink -Value '$target'"
 }
 
 # Unix-like 'which' to find the path of a command
@@ -59,9 +59,9 @@ if (Get-Command fastfetch -CommandType Application -ErrorAction SilentlyContinue
     fastfetch -c "$HOME\.config\fastfetch\config.jsonc"
 }
 
-# Initialize vfox (Version Manager)
-if (Get-Command vfox -CommandType Application -ErrorAction SilentlyContinue) {
-    Invoke-Expression "$(vfox activate pwsh)"
+# Initialize mise (Version Manager)
+if (Get-Command mise -CommandType Application -ErrorAction SilentlyContinue) {
+    (& mise activate pwsh) | Out-String | Invoke-Expression
 }
 
 # Initialize Starship Prompt
