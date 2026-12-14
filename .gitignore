@@ -7,6 +7,7 @@ quickshell/
 
 # Secrets
 secrets/env.sh
+windows/.config/yasb/.env
 
 # Configs generados desde .example (contienen secrets)
 linux/.gitconfig
