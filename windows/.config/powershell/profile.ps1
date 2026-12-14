@@ -3,7 +3,6 @@ try {
     [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-    $null = chcp 65001
 } catch {}
 
 Clear-Host
@@ -64,7 +63,26 @@ if (Get-Command mise -CommandType Application -ErrorAction SilentlyContinue) {
     (& mise activate pwsh) | Out-String | Invoke-Expression
 }
 
-# Initialize Starship Prompt
-if (Get-Command starship -CommandType Application -ErrorAction SilentlyContinue) {
-    Invoke-Expression (&starship init powershell)
+# Starship config is shared with Linux (linux/.config/starship.toml in the dotfiles repo).
+# The repo root is resolved from the ~/.config/powershell link, so it survives moving the repo.
+$dotfiles = (Get-Item "$HOME\.config\powershell" -ErrorAction SilentlyContinue).Target
+if ($dotfiles) {
+    $starshipConfig = Join-Path ($dotfiles -replace '[\\/]+$', '') '..\..\..\linux\.config\starship.toml'
+    if (Test-Path $starshipConfig) { $env:STARSHIP_CONFIG = [IO.Path]::GetFullPath($starshipConfig) }
 }
+Remove-Variable dotfiles, starshipConfig -ErrorAction SilentlyContinue
+
+# Initialize Starship Prompt
+# The init script is cached and only regenerated when the starship.exe version or
+# path changes (prompt config changes in starship.toml do NOT need a regeneration).
+$starship = Get-Command starship -CommandType Application -ErrorAction SilentlyContinue
+if ($starship) {
+    $starshipInit = "$HOME\.cache\starship\init.ps1"
+    $starshipTag  = "# starship $($starship.Version) $($starship.Source)"
+    if (-not (Test-Path $starshipInit) -or (Get-Content $starshipInit -TotalCount 1) -ne $starshipTag) {
+        $null = New-Item -ItemType Directory -Force -Path (Split-Path $starshipInit)
+        @($starshipTag) + (& $starship.Source init powershell --print-full-init) | Set-Content -Path $starshipInit -Encoding utf8
+    }
+    . $starshipInit
+}
+Remove-Variable starship, starshipInit, starshipTag -ErrorAction SilentlyContinue
