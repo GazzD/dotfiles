@@ -136,6 +136,7 @@ For more information about configuration options, please visit the Wiki https://
   height: 9px;
   width: 9px;
   border-radius: 4px;
+  transition: all 200ms ease-in-out;
 }
 .komorebi-workspaces .ws-btn:hover {
   color: var(--text2);
@@ -216,6 +217,36 @@ For more information about configuration options, please visit the Wiki https://
   font-size: 17px;
   color: var(--blue);
   margin: 0px 2px 0 0;
+}
+/* Text shadows (replace the old label_shadow / btn_shadow options) */
+.weather-widget .label,
+.weather-widget .icon,
+.language-widget .label,
+.language-widget .icon,
+.glazewm-tiling-direction .btn,
+.glazewm-workspaces .ws-btn {
+  text-shadow: 1px 1px 3px #000000;
+}
+.media-widget .label {
+  text-shadow: 1px 1px 2px #000000;
+}
+/* Battery Widget */
+.battery-widget {
+  padding: 0 6px;
+}
+.battery-widget .icon {
+  font-size: 16px;
+  color: #a6e3a1;
+  margin: 0 2px 0 0;
+}
+.battery-widget .icon.status-low {
+  color: var(--yellow);
+}
+.battery-widget .icon.status-critical {
+  color: var(--red);
+}
+.battery-widget .icon.status-charging {
+  color: #a6e3a1;
 }
 .weather-widget,
 .volume-widget {

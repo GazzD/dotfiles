@@ -15,13 +15,12 @@ bars:
     class_name: "yasb-bar"
     alignment:
       position: "top"
-      center: true
+      align: "center"
     animation:
       enabled: true
       duration: 400
     blur_effect:
       enabled: true
-      acrylic: true
       dark_mode: true
       round_corners: false
       round_corners_type: "normal"
@@ -53,6 +52,7 @@ bars:
         # - "weather"
         - "microphone"
         - "volume"
+        - "battery"
         # - "language"
         # - "systray"
         - "wallpapers"
@@ -83,10 +83,6 @@ widgets:
         color: "#89dceb"
         background_color: "#1e1e2e"
         animation: true
-      animation:
-        enabled: true
-        type: FadeInOut
-        duration: 200
       update_interval: 2000
       callbacks:
         on_right: "exec cmd /c Taskmgr"
@@ -108,10 +104,6 @@ widgets:
         color: "#cba6f7"
         background_color: "#1e1e2e"
         animation: True
-      animation:
-        enabled: true
-        type: FadeInOut
-        duration: 200
       callbacks:
         on_left: "toggle_menu"
         on_right: "toggle_menu"
@@ -145,11 +137,6 @@ widgets:
         offset_left: 0
         show_layout_icon: true
         layout_icon: "\uf11c"
-      label_shadow:
-        enabled: true
-        color: "black"
-        radius: 3
-        offset: [1, 1]
   systray:
     type: "yasb.systray.SystrayWidget"
     options:
@@ -213,11 +200,6 @@ widgets:
         max_title_size: 80
         max_artist_size: 20
         show_source: true
-      label_shadow:
-        enabled: true
-        color: "#000000"
-        radius: 2
-        offset: [1, 1]
       scrolling_label:
         enabled: true
         update_interval_ms: 50
@@ -264,7 +246,6 @@ widgets:
       label_zero_index: false
       hide_empty_workspaces: false
       hide_if_offline: true
-      animation: true
   komorebi_active_layout:
     type: "komorebi.active_layout.ActiveLayoutWidget"
     options:
@@ -412,11 +393,6 @@ widgets:
           snow_effect_intensity: 1.0 # 0.01 - 10.0
           scale_with_chance: true
           enable_debug: false
-      label_shadow:
-        enabled: true
-        color: "black"
-        radius: 3
-        offset: [1, 1]
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
@@ -444,15 +420,43 @@ widgets:
       label: "<span>{icon}</span> {level}"
       label_alt: "{volume}"
       tooltip: false
-      volume_icons:
-        - "\ueee8"
-        - "\uf026"
-        - "\uf027"
-        - "\uf027"
-        - "\uf028"
+      icons:
+        muted: "\ueee8"
+        "10": "\uf026"
+        "30": "\uf027"
+        "60": "\uf027"
+        "100": "\uf028"
       callbacks:
         on_left: "toggle_mute"
         on_right: "exec cmd.exe /c start ms-settings:sound"
+  battery:
+    type: "yasb.battery.BatteryWidget"
+    options:
+      label: "<span>{icon}</span> {percent}%"
+      label_alt: "<span>{icon}</span> {percent}% | {time_remaining}"
+      update_interval: 5000
+      time_remaining_natural: true
+      hide_unsupported: true
+      charging_options:
+        icon_format: "{charging_icon} {icon}"
+        blink_charging_icon: false
+      status_thresholds:
+        critical: 10
+        low: 25
+        medium: 75
+        high: 95
+        full: 100
+      status_icons:
+        icon_charging: "\uf0e7"
+        icon_critical: "\uf244"
+        icon_low: "\uf243"
+        icon_medium: "\uf242"
+        icon_high: "\uf241"
+        icon_full: "\uf240"
+      callbacks:
+        on_left: "toggle_label"
+        on_middle: "do_nothing"
+        on_right: "exec cmd.exe /c start ms-settings:batterysaver"
   microphone:
     type: "yasb.microphone.MicrophoneWidget"
     options:
@@ -497,11 +501,6 @@ widgets:
     options:
       horizontal_label: "\udb81\udce1"
       vertical_label: "\udb81\udce2"
-      btn_shadow:
-        enabled: true
-        color: "black"
-        radius: 3
-        offset: [1, 1]
   glazewm_workspaces:
     type: "glazewm.workspaces.GlazewmWorkspacesWidget"
     options:
@@ -509,11 +508,6 @@ widgets:
       hide_empty_workspaces: true
       hide_if_offline: false
       enable_scroll_switching: true
-      btn_shadow:
-        enabled: true
-        color: "black"
-        radius: 3
-        offset: [1, 1]
       app_icons:
         enabled_populated: false
         enabled_active: false
@@ -522,7 +516,6 @@ widgets:
         hide_label: false
         hide_duplicates: false
         hide_floating: false
-      animation: false
 
       # By default workspace names are fetched from GlazeWM and "display_name" option takes priority over "name".
       # However, you can customize populated and empty labels here using {name} and {display_name} placeholders if needed.
